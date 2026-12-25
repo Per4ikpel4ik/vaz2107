@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Handjet";
+  font-weight: 700;
+  font-display: block;
+  src: url("../node_modules/@fontsource/handjet/files/handjet-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Handjet";
+  font-weight: 700;
+  font-display: block;
+  src: url("../node_modules/@fontsource/handjet/files/handjet-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-weight: 400;
+  font-display: block;
+  src: url("../node_modules/@fontsource/pt-sans-narrow/files/pt-sans-narrow-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-weight: 400;
+  font-display: block;
+  src: url("../node_modules/@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-weight: 700;
+  font-display: block;
+  src: url("../node_modules/@fontsource/pt-sans-narrow/files/pt-sans-narrow-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-weight: 700;
+  font-display: block;
+  src: url("../node_modules/@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-dot: "Handjet", "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --font-text: "PT Sans Narrow", "Arial Narrow", sans-serif;
+  /* Fluorescent display glass and the amber of the radio scale. */
+  --color-glass: #060c0d;
+  --color-vfd: #86ffd3;
+  --color-amber: #ffb547;
+  --color-amber-deep: #7a3f0c;
+  --color-alarm: #ff6a4a;
+  --color-paper: #f6ecd6;
+  --color-plastic: #1b1b1f;
+  --color-plastic-hi: #3a3a42;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #060709;
+  color: var(--color-paper);
+  font-family: var(--font-text);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+@layer components {
+.stage {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage canvas {
+  image-rendering: auto;
+}
+
+/* Hard one-pixel shadow: text printed over the picture, not floating above it. */
+.ink {
+  text-shadow:
+    calc(var(--px) * 1) 0 #0a0f1a,
+    calc(var(--px) * -1) 0 #0a0f1a,
+    0 calc(var(--px) * 1) #0a0f1a,
+    0 calc(var(--px) * -1) #0a0f1a,
+    calc(var(--px) * 1) calc(var(--px) * 1) #0a0f1a;
+}
+
+/* Small print on the picture. */
+.ink-s {
+  text-shadow:
+    0 1px 0 #0a0f1a,
+    0 0 3px #0a0f1a,
+    0 0 6px #0a0f1a;
+}
+
+/* Glass keys over the picture, in the spirit of the new menu. */
+.key {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 3px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  transition: background-color 0.12s, box-shadow 0.12s;
+}
+.key:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.key:active,
+.key[data-on="true"] {
+  background: rgb(255 255 255 / 0.92);
+  color: #0a0d12;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.key:disabled {
+  color: rgb(255 255 255 / 0.35);
+}
+
+.start {
+  background: linear-gradient(#ffd488, #ffb547 38%, #ee9528);
+  box-shadow:
+    inset 0 2px 0 #ffe9bd,
+    inset 0 -3px 0 #a85c12,
+    0 0 0 2px #1c0f03;
+  color: #2a1403;
+}
+.start:hover {
+  background: linear-gradient(#ffe0a6, #ffc261 38%, #f6a33a);
+}
+.start:active {
+  background: linear-gradient(#e68c20, #f5a535 60%, #ffbd57);
+  box-shadow:
+    inset 0 3px 0 #a85c12,
+    inset 0 -1px 0 #ffe9bd,
+    0 0 0 2px #1c0f03;
+}
+
+.panel {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 18px 50px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(18px);
+}
+
+/* Read-outs over the road: only as much darkness as the digits need. */
+.readout {
+  background: linear-gradient(rgb(5 8 10 / 0.6), rgb(5 8 10 / 0.42));
+  backdrop-filter: blur(7px);
+  border-radius: 0 0 6px 6px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Rubber pedal pad. */
+.pedal {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 8px, rgb(0 0 0 / 0.55) 8px 11px),
+    linear-gradient(#3b3b43, #1d1d22);
+  box-shadow:
+    inset 0 0 0 2px #0a0a0c,
+    inset 0 0 0 3px #5b5b66,
+    0 0 0 1px #050506;
+  color: #f1ede1;
+}
+.pedal[data-on="true"] {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 8px, rgb(0 0 0 / 0.4) 8px 11px),
+    linear-gradient(#c27a22, #8a4d10);
+}
+}
+
+input[type="range"] {
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.22) var(--fill));
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.22) var(--fill));
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 24px;
+  margin-top: -9px;
+  background: #e9e6dc;
+  box-shadow: inset 0 0 0 2px #1b1b1f;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: #e9e6dc;
+  box-shadow: inset 0 0 0 2px #1b1b1f;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pop {
+  animation: pop 0.22s steps(5) both;
+}
+.blink {
+  animation: blink 0.7s steps(2) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .blink {
+    animation: none;
+  }
+}
