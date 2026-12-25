@@ -1,0 +1,14 @@
+# Text is kept as LF everywhere, so the repo checks out the same on every machine.
+* text=auto eol=lf
+
+*.ts    text
+*.tsx   text
+*.css   text
+*.html  text
+*.json  text
+*.md    text
+
+# Packed textures are binary.
+*.webp binary
+*.png  binary
+*.jpg  binary

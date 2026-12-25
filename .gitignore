@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local tooling and caches
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+.eslintcache
+*.tsbuildinfo
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Scratch: source photographs and test screenshots never belong in the repo
+.raw/
+.shots/
+*.log

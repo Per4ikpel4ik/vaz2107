@@ -1,0 +1,44 @@
+{
+  "name": "zhiguli-winter-drive",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@fontsource/handjet": "^5.3.2",
+    "@fontsource/pt-sans-narrow": "^5.3.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  },
+  "description": "First-person winter night driving in a VAZ-2107: endless snow road and a forest rally stage, drift physics, live cockpit and your own music in the head unit.",
+  "keywords": [
+    "game",
+    "driving",
+    "drift",
+    "winter",
+    "threejs",
+    "vite",
+    "react",
+    "vaz-2107",
+    "first-person"
+  ],
+  "license": "MIT"
+}
